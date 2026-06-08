@@ -1,58 +1,60 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Send } from 'lucide-react'
-import { FormEvent } from 'react'
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { FormEvent } from "react";
 
 export function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-  })
-  const [submitted, setSubmitted] = useState(false)
-  const [loading, setLoading] = useState(false)
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setLoading(true)
+    e.preventDefault();
+    setLoading(true);
 
     // Simulate form submission
     setTimeout(() => {
-      setSubmitted(true)
-      setLoading(false)
-      setFormData({ name: '', email: '', phone: '', message: '' })
-      setTimeout(() => setSubmitted(false), 3000)
-    }, 1000)
-  }
+      setSubmitted(true);
+      setLoading(false);
+      setFormData({ name: "", email: "", phone: "", message: "" });
+      setTimeout(() => setSubmitted(false), 3000);
+    }, 1000);
+  };
 
   const contactInfo = [
     {
       icon: Mail,
-      label: 'Email',
-      value: 'hello@digitalflow.com',
-      href: 'mailto:hello@digitalflow.com',
+      label: "Email",
+      value: "hello@digitalflow.com",
+      href: "mailto:hello@digitalflow.com",
     },
     {
       icon: Phone,
-      label: 'Phone',
-      value: '+1 (555) 123-4567',
-      href: 'tel:+15551234567',
+      label: "Phone",
+      value: "+1 (555) 123-4567",
+      href: "tel:+15551234567",
     },
     {
       icon: MapPin,
-      label: 'Location',
-      value: 'San Francisco, CA',
-      href: '#',
+      label: "Location",
+      value: "San Francisco, CA",
+      href: "#",
     },
-  ]
+  ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -63,7 +65,7 @@ export function Contact() {
         delayChildren: 0.1,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -72,10 +74,13 @@ export function Contact() {
       y: 0,
       transition: { duration: 0.5 },
     },
-  }
+  };
 
   return (
-    <section id="contact" className="section-padding bg-gradient-to-b from-white dark:from-darker to-gray-50 dark:to-black">
+    <section
+      id="contact"
+      className="section-padding bg-gradient-to-b from-white dark:from-darker to-gray-50 dark:to-black"
+    >
       <div className="container-custom">
         <motion.div
           className="text-center mb-16"
@@ -86,7 +91,8 @@ export function Contact() {
         >
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">Get In Touch</h2>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Ready to start your next project? Contact us today and let's create something amazing together.
+            Ready to start your next project? Contact us today and let's create
+            something amazing together.
           </p>
         </motion.div>
 
@@ -111,8 +117,12 @@ export function Contact() {
                   <info.icon size={24} className="text-primary" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900 dark:text-white mb-1">{info.label}</p>
-                  <p className="text-gray-600 dark:text-gray-400">{info.value}</p>
+                  <p className="font-semibold text-gray-900 dark:text-white mb-1">
+                    {info.label}
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    {info.value}
+                  </p>
                 </div>
               </motion.a>
             ))}
@@ -195,8 +205,8 @@ export function Contact() {
                 whileTap={{ scale: 0.98 }}
                 className={`w-full py-3 rounded-lg font-medium flex items-center justify-center gap-2 transition-all ${
                   submitted
-                    ? 'bg-green-500 text-white'
-                    : 'bg-primary text-white hover:bg-secondary'
+                    ? "bg-green-500 text-white"
+                    : "bg-primary text-white hover:bg-secondary"
                 } disabled:opacity-75`}
               >
                 {submitted ? (
@@ -217,5 +227,5 @@ export function Contact() {
         </div>
       </div>
     </section>
-  )
+  );
 }

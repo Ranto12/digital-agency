@@ -1,36 +1,36 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
-import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from 'lucide-react'
+import Link from "next/link";
+import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from "lucide-react";
 
 const footerLinks = {
   product: [
-    { label: 'Features', href: '#' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Security', href: '#' },
-    { label: 'Roadmap', href: '#' },
+    { label: "Features", href: "#" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Security", href: "#" },
+    { label: "Roadmap", href: "#" },
   ],
   company: [
-    { label: 'About', href: '#' },
-    { label: 'Blog', href: '#' },
-    { label: 'Careers', href: '#' },
-    { label: 'Press', href: '#' },
+    { label: "About", href: "#" },
+    { label: "Blog", href: "#" },
+    { label: "Careers", href: "#" },
+    { label: "Press", href: "#" },
   ],
   legal: [
-    { label: 'Privacy', href: '#' },
-    { label: 'Terms', href: '#' },
-    { label: 'Cookies', href: '#' },
+    { label: "Privacy", href: "#" },
+    { label: "Terms", href: "#" },
+    { label: "Cookies", href: "#" },
   ],
-}
+};
 
 const socialLinks = [
-  { icon: Twitter, href: '#' },
-  { icon: Linkedin, href: '#' },
-  { icon: Facebook, href: '#' },
-]
+  { icon: Twitter, href: "#" },
+  { icon: Linkedin, href: "#" },
+  { icon: Facebook, href: "#" },
+];
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-gray-50 dark:bg-black border-t border-gray-200 dark:border-gray-800">
@@ -64,7 +64,9 @@ export function Footer() {
 
             {/* Links */}
             <div>
-              <h4 className="font-semibold mb-4 text-gray-900 dark:text-white">Product</h4>
+              <h4 className="font-semibold mb-4 text-gray-900 dark:text-white">
+                Product
+              </h4>
               <ul className="space-y-2">
                 {footerLinks.product.map((link) => (
                   <li key={link.label}>
@@ -80,7 +82,9 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="font-semibold mb-4 text-gray-900 dark:text-white">Company</h4>
+              <h4 className="font-semibold mb-4 text-gray-900 dark:text-white">
+                Company
+              </h4>
               <ul className="space-y-2">
                 {footerLinks.company.map((link) => (
                   <li key={link.label}>
@@ -96,7 +100,9 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="font-semibold mb-4 text-gray-900 dark:text-white">Legal</h4>
+              <h4 className="font-semibold mb-4 text-gray-900 dark:text-white">
+                Legal
+              </h4>
               <ul className="space-y-2">
                 {footerLinks.legal.map((link) => (
                   <li key={link.label}>
@@ -113,7 +119,9 @@ export function Footer() {
 
             {/* Contact */}
             <div>
-              <h4 className="font-semibold mb-4 text-gray-900 dark:text-white">Contact</h4>
+              <h4 className="font-semibold mb-4 text-gray-900 dark:text-white">
+                Contact
+              </h4>
               <ul className="space-y-3 text-sm">
                 <li className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                   <Mail size={16} className="text-primary" />
@@ -124,7 +132,10 @@ export function Footer() {
                   +1 (555) 123-4567
                 </li>
                 <li className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
-                  <MapPin size={16} className="text-primary mt-1 flex-shrink-0" />
+                  <MapPin
+                    size={16}
+                    className="text-primary mt-1 flex-shrink-0"
+                  />
                   San Francisco, CA
                 </li>
               </ul>
@@ -143,5 +154,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

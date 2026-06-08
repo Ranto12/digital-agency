@@ -1,20 +1,20 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { Menu, X } from 'lucide-react'
+import { useState } from "react";
+import Link from "next/link";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { href: '#services', label: 'Services' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#testimonials', label: 'Testimonials' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#contact', label: 'Contact' },
-]
+  { href: "#services", label: "Services" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#testimonials", label: "Testimonials" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#contact", label: "Contact" },
+];
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <nav className="fixed top-0 w-full bg-white/80 dark:bg-darker/80 backdrop-blur-md z-50 border-b border-gray-200 dark:border-gray-800">
@@ -25,7 +25,9 @@ export function Navbar() {
             <div className="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center">
               <span className="text-white font-bold">D</span>
             </div>
-            <span className="font-bold text-xl hidden sm:inline">DigitalFlow</span>
+            <span className="font-bold text-xl hidden sm:inline">
+              DigitalFlow
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -78,5 +80,5 @@ export function Navbar() {
         )}
       </div>
     </nav>
-  )
+  );
 }

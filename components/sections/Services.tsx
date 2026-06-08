@@ -1,40 +1,41 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { Code2, Palette, Zap, BarChart3, Lock, Users } from 'lucide-react'
+import { motion } from "framer-motion";
+import { Code2, Palette, Zap, BarChart3, Lock, Users } from "lucide-react";
 
 const services = [
   {
     icon: Code2,
-    title: 'Web Development',
-    description: 'Build powerful, scalable web applications with modern technologies.',
+    title: "Web Development",
+    description:
+      "Build powerful, scalable web applications with modern technologies.",
   },
   {
     icon: Palette,
-    title: 'UI/UX Design',
-    description: 'Create beautiful, intuitive interfaces that users love.',
+    title: "UI/UX Design",
+    description: "Create beautiful, intuitive interfaces that users love.",
   },
   {
     icon: Zap,
-    title: 'Performance',
-    description: 'Lightning-fast load times and optimized user experience.',
+    title: "Performance",
+    description: "Lightning-fast load times and optimized user experience.",
   },
   {
     icon: BarChart3,
-    title: 'Analytics & SEO',
-    description: 'Data-driven strategies to grow your online presence.',
+    title: "Analytics & SEO",
+    description: "Data-driven strategies to grow your online presence.",
   },
   {
     icon: Lock,
-    title: 'Security',
-    description: 'Enterprise-grade security for your digital assets.',
+    title: "Security",
+    description: "Enterprise-grade security for your digital assets.",
   },
   {
     icon: Users,
-    title: 'Support',
-    description: '24/7 dedicated support and maintenance services.',
+    title: "Support",
+    description: "24/7 dedicated support and maintenance services.",
   },
-]
+];
 
 export function Services() {
   const containerVariants = {
@@ -46,7 +47,7 @@ export function Services() {
         delayChildren: 0.2,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -55,10 +56,13 @@ export function Services() {
       y: 0,
       transition: { duration: 0.5 },
     },
-  }
+  };
 
   return (
-    <section id="services" className="section-padding bg-gradient-to-b from-white dark:from-darker to-gray-50 dark:to-black">
+    <section
+      id="services"
+      className="section-padding bg-gradient-to-b from-white dark:from-darker to-gray-50 dark:to-black"
+    >
       <div className="container-custom">
         <motion.div
           className="text-center mb-16"
@@ -69,7 +73,8 @@ export function Services() {
         >
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">Our Services</h2>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Comprehensive solutions to accelerate your digital transformation journey.
+            Comprehensive solutions to accelerate your digital transformation
+            journey.
           </p>
         </motion.div>
 
@@ -91,11 +96,13 @@ export function Services() {
                 <service.icon size={28} />
               </div>
               <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{service.description}</p>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                {service.description}
+              </p>
             </motion.div>
           ))}
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
