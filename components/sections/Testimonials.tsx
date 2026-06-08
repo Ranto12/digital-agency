@@ -1,38 +1,42 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { Star } from 'lucide-react'
+import { motion } from "framer-motion";
+import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    name: 'Sarah Johnson',
-    role: 'CEO, Tech Startup',
-    content: 'DigitalFlow transformed our online presence. The team was professional, creative, and delivered beyond our expectations.',
+    name: "Sarah Johnson",
+    role: "CEO, Tech Startup",
+    content:
+      "DigitalFlow transformed our online presence. The team was professional, creative, and delivered beyond our expectations.",
     rating: 5,
-    image: '👩‍💼',
+    image: "👩‍💼",
   },
   {
-    name: 'Michael Chen',
-    role: 'Marketing Director, E-commerce',
-    content: 'Working with DigitalFlow was a game-changer. Our conversion rate increased by 45% after the redesign.',
+    name: "Michael Chen",
+    role: "Marketing Director, E-commerce",
+    content:
+      "Working with DigitalFlow was a game-changer. Our conversion rate increased by 45% after the redesign.",
     rating: 5,
-    image: '👨‍💼',
+    image: "👨‍💼",
   },
   {
-    name: 'Emily Rodriguez',
-    role: 'Founder, Design Agency',
-    content: 'Their attention to detail and creative approach is unmatched. Would definitely recommend to anyone looking for quality work.',
+    name: "Emily Rodriguez",
+    role: "Founder, Design Agency",
+    content:
+      "Their attention to detail and creative approach is unmatched. Would definitely recommend to anyone looking for quality work.",
     rating: 5,
-    image: '👩‍🔬',
+    image: "👩‍🔬",
   },
   {
-    name: 'David Smith',
-    role: 'Business Owner, Retail',
-    content: 'The entire process was smooth. From initial consultation to launch, the team kept us informed every step of the way.',
+    name: "David Smith",
+    role: "Business Owner, Retail",
+    content:
+      "The entire process was smooth. From initial consultation to launch, the team kept us informed every step of the way.",
     rating: 5,
-    image: '👨‍🎓',
+    image: "👨‍🎓",
   },
-]
+];
 
 export function Testimonials() {
   const containerVariants = {
@@ -43,7 +47,7 @@ export function Testimonials() {
         staggerChildren: 0.1,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -52,10 +56,13 @@ export function Testimonials() {
       y: 0,
       transition: { duration: 0.5 },
     },
-  }
+  };
 
   return (
-    <section id="testimonials" className="section-padding bg-gradient-to-b from-white dark:from-darker to-gray-50 dark:to-black">
+    <section
+      id="testimonials"
+      className="section-padding bg-gradient-to-b from-white dark:from-darker to-gray-50 dark:to-black"
+    >
       <div className="container-custom">
         <motion.div
           className="text-center mb-16"
@@ -64,7 +71,9 @@ export function Testimonials() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">What Our Clients Say</h2>
+          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+            What Our Clients Say
+          </h2>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Don't just take our word for it. Hear from our satisfied clients.
           </p>
@@ -87,7 +96,11 @@ export function Testimonials() {
               {/* Rating */}
               <div className="flex gap-1 mb-4">
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <Star key={i} size={18} className="fill-primary text-primary" />
+                  <Star
+                    key={i}
+                    size={18}
+                    className="fill-primary text-primary"
+                  />
                 ))}
               </div>
 
@@ -100,8 +113,12 @@ export function Testimonials() {
               <div className="flex items-center gap-4">
                 <div className="text-4xl">{testimonial.image}</div>
                 <div>
-                  <p className="font-semibold text-gray-900 dark:text-white">{testimonial.name}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{testimonial.role}</p>
+                  <p className="font-semibold text-gray-900 dark:text-white">
+                    {testimonial.name}
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    {testimonial.role}
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -109,5 +126,5 @@ export function Testimonials() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
